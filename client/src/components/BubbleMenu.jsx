@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import { useReadingList } from '../context/ReadingListContext';
 import { Button } from './Button';
 import './BubbleMenu.css';
 
@@ -11,6 +12,7 @@ import './BubbleMenu.css';
 export function BubbleMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const { user, logout, isLibrarian } = useAuth();
+  const { count: readingListCount } = useReadingList();
   const location = useLocation();
   const menuRef = useRef(null);
 
@@ -77,12 +79,26 @@ export function BubbleMenu() {
             Genres
           </Link>
           {user && (
-            <Link
-              to="/dashboard"
-              className={`bubble-nav-link ${isActive('/dashboard') ? 'active' : ''}`}
-            >
-              Dashboard
-            </Link>
+            <>
+              <Link
+                to="/dashboard"
+                className={`bubble-nav-link ${isActive('/dashboard') ? 'active' : ''}`}
+              >
+                Dashboard
+              </Link>
+              <Link
+                to="/reading-list"
+                className={`bubble-nav-link ${isActive('/reading-list') ? 'active' : ''}`}
+              >
+                Reading List ({readingListCount})
+              </Link>
+              <Link
+                to="/spaces/book"
+                className={`bubble-nav-link ${isActive('/spaces/book') ? 'active' : ''}`}
+              >
+                Book a Space
+              </Link>
+            </>
           )}
           {isLibrarian && (
             <Link
@@ -162,6 +178,18 @@ export function BubbleMenu() {
               <span className="bubble-item-icon">📊</span>
               <span>My Dashboard & Gallery</span>
             </Link>
+            {user && (
+              <>
+                <Link to="/reading-list" className={`bubble-dropdown-item ${isActive('/reading-list') ? 'active' : ''}`}>
+                  <span className="bubble-item-icon">📚</span>
+                  <span>My Reading List ({readingListCount})</span>
+                </Link>
+                <Link to="/spaces/book" className={`bubble-dropdown-item ${isActive('/spaces/book') ? 'active' : ''}`}>
+                  <span className="bubble-item-icon">🪑</span>
+                  <span>Book a Study Space</span>
+                </Link>
+              </>
+            )}
             {isLibrarian && (
               <Link
                 to="/manage"

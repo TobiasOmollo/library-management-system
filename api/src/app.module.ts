@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { GenresModule } from './genres/genres.module';
 import { BooksModule } from './books/books.module';
+import { ReadingListModule } from './reading-list/reading-list.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { BooksModule } from './books/books.module';
     AuthModule,
     GenresModule,
     BooksModule,
+    ReadingListModule,
   ],
   providers: [
     {

@@ -4,6 +4,8 @@ import { getBookById } from '../api/books';
 import { BookCover } from '../components/BookCover';
 import { MagicBento, BentoCard } from '../components/MagicBento';
 import { Button } from '../components/Button';
+import { useAuth } from '../context/useAuth';
+import { useReadingList } from '../context/ReadingListContext';
 import './BookDetails.css';
 
 export function BookDetails() {
@@ -12,6 +14,10 @@ export function BookDetails() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState('');
+  const [readingListMessage, setReadingListMessage] = useState('');
+  const [savingToList, setSavingToList] = useState(false);
+  const { user } = useAuth();
+  const { addBook, isInList } = useReadingList();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,6 +89,21 @@ export function BookDetails() {
     );
   }
 
+  const alreadySaved = isInList(book.id);
+
+  const handleAddToReadingList = async () => {
+    setSavingToList(true);
+    setReadingListMessage('');
+    try {
+      await addBook(book);
+      setReadingListMessage('Added to your reading list.');
+    } catch (err) {
+      setReadingListMessage(err.message || 'Unable to add this book.');
+    } finally {
+      setSavingToList(false);
+    }
+  };
+
   const availabilityText =
     book.available === null || book.available === undefined
       ? 'Unknown'
@@ -127,6 +148,23 @@ export function BookDetails() {
 
           <h1 className="detail-book-title">{book.title}</h1>
           <p className="detail-book-author">by {book.author}</p>
+
+          <div className="detail-reading-list-action">
+            {user ? (
+              <Button
+                type="button"
+                variant="primary"
+                size="md"
+                disabled={alreadySaved || savingToList}
+                onClick={handleAddToReadingList}
+              >
+                {alreadySaved ? 'In your reading list' : savingToList ? 'Adding…' : 'Add to reading list'}
+              </Button>
+            ) : (
+              <Button to="/login" variant="primary" size="md">Sign in to save this book</Button>
+            )}
+            {readingListMessage && <span role="status">{readingListMessage}</span>}
+          </div>
 
           <div className="detail-divider" />
 

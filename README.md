@@ -360,3 +360,53 @@ Detailed technical architecture documents with sequence diagrams, component tree
 ## License
 
 This project is open-source software licensed under the [MIT License](file:///c:/Users/HomePC/Documents/PLP/MEARN/Week1/library%20management%20system/LICENSE).
+
+
+## Reading list, authentication and space-booking UI
+
+The client now includes a Reading List context backed by `useReducer` and `useContext`.
+For authenticated users, reading-list items are stored by the API in PostgreSQL (not
+in localStorage). The JWT remains in the existing auth storage.
+
+### Apply the reading-list database migration
+
+From the `api` directory:
+
+```bash
+npx prisma migrate deploy
+npx prisma generate
+npm run build
+npm run start:dev
+```
+
+For a local development database where you want Prisma to create a migration instead,
+use `npx prisma migrate dev` rather than `migrate deploy`.
+
+### Run the client
+
+From the `client` directory:
+
+```bash
+npm run lint
+npm run build
+npm run dev
+```
+
+### New authenticated routes
+
+- `/reading-list` — view, remove and clear saved books.
+- `/spaces/book` — study-space booking form UI scaffold. It currently validates
+  the form in the browser only; it does not create a reservation because the
+  booking backend is planned for a later integration.
+
+### Reading-list API
+
+All endpoints require `Authorization: Bearer <JWT>`:
+
+- `GET /reading-list`
+- `POST /reading-list/:bookId`
+- `DELETE /reading-list/:bookId`
+- `DELETE /reading-list`
+
+The database enforces one saved entry per user/book pair. Deleting a user or book
+cascades to its reading-list entries.

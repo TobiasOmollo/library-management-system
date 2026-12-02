@@ -223,3 +223,15 @@
     justify-content: center;
   }
 }
+
+.detail-reading-list-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.detail-reading-list-action span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}

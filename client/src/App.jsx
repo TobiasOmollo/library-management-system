@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ReadingListProvider } from './context/ReadingListContext';
 import { BubbleMenu } from './components/BubbleMenu';
 import { ScrollToHash } from './components/ScrollToHash';
 import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute';
@@ -25,6 +26,12 @@ const RegisterPage = lazy(() =>
 );
 const GenresPage = lazy(() =>
   import('./pages/GenresPage').then((m) => ({ default: m.GenresPage }))
+);
+const ReadingListPage = lazy(() =>
+  import('./pages/ReadingListPage').then((m) => ({ default: m.ReadingListPage }))
+);
+const SpaceBookingPage = lazy(() =>
+  import('./pages/SpaceBookingPage').then((m) => ({ default: m.SpaceBookingPage }))
 );
 const ManagePage = lazy(() =>
   import('./pages/ManagePage').then((m) => ({ default: m.ManagePage }))
@@ -87,6 +94,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <ReadingListProvider>
         <ScrollToHash />
         <div className="mmu-app-shell">
           <BubbleMenu />
@@ -119,6 +127,22 @@ function App() {
                   }
                 />
                 <Route path="/books/:id" element={<BookDetails />} />
+                <Route
+                  path="/reading-list"
+                  element={
+                    <ProtectedRoute>
+                      <ReadingListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/spaces/book"
+                  element={
+                    <ProtectedRoute>
+                      <SpaceBookingPage />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/genres" element={<GenresPage />} />
                 <Route
                   path="/manage"
@@ -134,6 +158,7 @@ function App() {
           </main>
           <SiteFooter />
         </div>
+        </ReadingListProvider>
       </AuthProvider>
     </BrowserRouter>
   );

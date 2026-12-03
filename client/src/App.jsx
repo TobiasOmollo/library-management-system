@@ -33,6 +33,9 @@ const ReadingListPage = lazy(() =>
 const SpaceBookingPage = lazy(() =>
   import('./pages/SpaceBookingPage').then((m) => ({ default: m.SpaceBookingPage }))
 );
+const CirculationAdminPage = lazy(() =>
+  import('./pages/CirculationAdminPage').then((m) => ({ default: m.CirculationAdminPage }))
+);
 const ManagePage = lazy(() =>
   import('./pages/ManagePage').then((m) => ({ default: m.ManagePage }))
 );
@@ -55,8 +58,7 @@ function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand-col">
           <Link to="/" className="footer-wordmark">
-            <span className="footer-wordmark-icon" aria-hidden="true">M.</span>
-            <span>MMU <em>Library</em></span>
+            <img className="footer-brand-logo" src="/mmu-library-logo.webp" alt="MMU Library" />
           </Link>
           <p className="footer-tagline">
             Dedicated to advancing scholarship, critical inquiry, and the love of reading.
@@ -149,6 +151,14 @@ function App() {
                   element={
                     <ProtectedRoute requiredRole="LIBRARIAN">
                       <ManagePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/manage/circulation"
+                  element={
+                    <ProtectedRoute requiredRole="LIBRARIAN">
+                      <CirculationAdminPage />
                     </ProtectedRoute>
                   }
                 />

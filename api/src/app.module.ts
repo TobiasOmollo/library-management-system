@@ -8,6 +8,8 @@ import { AuthModule } from './auth/auth.module';
 import { GenresModule } from './genres/genres.module';
 import { BooksModule } from './books/books.module';
 import { ReadingListModule } from './reading-list/reading-list.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
+import { BookingsModule } from './bookings/bookings.module';
 
 @Module({
   imports: [
@@ -34,6 +36,8 @@ import { ReadingListModule } from './reading-list/reading-list.module';
     GenresModule,
     BooksModule,
     ReadingListModule,
+    BorrowRequestsModule,
+    BookingsModule,
   ],
   providers: [
     {

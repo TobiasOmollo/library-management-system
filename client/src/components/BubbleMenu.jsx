@@ -58,10 +58,7 @@ export function BubbleMenu() {
       <div className="bubble-header-inner">
         {/* Brand Logo */}
         <Link to="/" className="bubble-brand" aria-label="MMU Library Home">
-          <span className="bubble-brand-badge" aria-hidden="true">M.</span>
-          <span className="bubble-brand-text">
-            MMU <em>Library</em>
-          </span>
+          <img className="bubble-brand-logo" src="/mmu-library-logo.webp" alt="MMU Library" />
         </Link>
 
         {/* Desktop Quick Nav */}
@@ -101,12 +98,20 @@ export function BubbleMenu() {
             </>
           )}
           {isLibrarian && (
-            <Link
-              to="/manage"
-              className={`bubble-nav-link librarian-badge-link ${isActive('/manage') ? 'active' : ''}`}
-            >
-              Manage
-            </Link>
+            <>
+              <Link
+                to="/manage"
+                className={`bubble-nav-link librarian-badge-link ${isActive('/manage') ? 'active' : ''}`}
+              >
+                Inventory
+              </Link>
+              <Link
+                to="/manage/circulation"
+                className={`bubble-nav-link librarian-badge-link ${isActive('/manage/circulation') ? 'active' : ''}`}
+              >
+                Circulation
+              </Link>
+            </>
           )}
         </nav>
 
@@ -191,13 +196,14 @@ export function BubbleMenu() {
               </>
             )}
             {isLibrarian && (
-              <Link
-                to="/manage"
-                className={`bubble-dropdown-item librarian-item ${isActive('/manage') ? 'active' : ''}`}
-              >
-                <span className="bubble-item-icon">⚡</span>
-                <span>Librarian Management</span>
-              </Link>
+              <>
+                <Link to="/manage" className={`bubble-dropdown-item librarian-item ${isActive('/manage') ? 'active' : ''}`}>
+                  <span className="bubble-item-icon">⚡</span><span>Inventory Management</span>
+                </Link>
+                <Link to="/manage/circulation" className={`bubble-dropdown-item librarian-item ${isActive('/manage/circulation') ? 'active' : ''}`}>
+                  <span className="bubble-item-icon">🗂️</span><span>Borrow Requests & Bookings</span>
+                </Link>
+              </>
             )}
           </div>
 

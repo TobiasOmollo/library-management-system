@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Button } from '../components/Button';
+import { Button } from '../components/Button';\nimport { createSpaceBooking, getSpaces } from '../api/circulation';\nimport { useEffect } from 'react';
 import './SpaceBookingPage.css';
 
 const initialForm = { space: '', date: '', startTime: '', endTime: '', attendees: '1', purpose: '' };
 
 export function SpaceBookingPage() {
   const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);\n  const [spaces, setSpaces] = useState([]);\n  const [error, setError] = useState('');\n  const [sending, setSending] = useState(false);\n\n  useEffect(() => { getSpaces().then(setSpaces).catch((e) => setError(e.message || 'Could not load study spaces.')); }, []);
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -14,10 +14,25 @@ export function SpaceBookingPage() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // UI is intentionally ready for the future booking endpoint; no booking is created yet.
-    setSubmitted(true);
+    setSending(true);
+    setSubmitted(false);
+    setError('');
+    try {
+      await createSpaceBooking({
+        spaceId: Number(form.space),
+        date: form.date,
+        startTime: form.startTime,
+        endTime: form.endTime,
+        purpose: `${form.purpose} (attendees: ${form.attendees})`,
+      });
+      setSubmitted(true);
+    } catch (e) {
+      setError(e.message || 'Booking request failed. Check for a time conflict.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -29,16 +44,15 @@ export function SpaceBookingPage() {
       </div>
       <form className="space-booking-form" onSubmit={handleSubmit}>
         <div className="space-booking-notice">
-          <strong>Booking preview</strong>
-          <p>This form interface is prepared. It is not connected to a booking service yet, so submitting it will not reserve a room.</p>
+          <strong>Booking request</strong>
+          <p>Your request is sent to the library system and awaits librarian confirmation.</p>
         </div>
+        {error && <p role="alert" className="space-booking-feedback">{error}</p>}
         <label>
           Study space
           <select name="space" value={form.space} onChange={update} required>
             <option value="">Choose a space</option>
-            <option value="individual-study">Individual study desk</option>
-            <option value="group-study">Group study room</option>
-            <option value="discussion-room">Discussion room</option>
+            {spaces.map((space) => <option key={space.id} value={space.id}>{space.name} · capacity {space.capacity}</option>)}
           </select>
         </label>
         <div className="space-booking-row">
@@ -53,8 +67,9 @@ export function SpaceBookingPage() {
           Purpose of booking
           <textarea name="purpose" rows="4" value={form.purpose} onChange={update} placeholder="Briefly describe how you plan to use the space." required />
         </label>
-        <Button type="submit" variant="primary" size="lg">Preview booking request</Button>
-        {submitted && <p className="space-booking-feedback" role="status">Your form details are valid. Backend booking integration is the next step; no reservation has been made.</p>}
+        <Button type="submit" variant="primary" size="lg" disabled={sending || spaces.length === 0}>{sending ? 'Sending request…' : 'Submit booking request'}</Button>
+        {spaces.length === 0 && <p>No active spaces are configured yet. Ask a librarian to add spaces.</p>}
+        {submitted && <p className="space-booking-feedback" role="status">Booking request submitted successfully. It is pending librarian approval.</p>}
       </form>
     </section>
   );

@@ -6,7 +6,7 @@ import { MagicBento, BentoCard } from '../components/MagicBento';
 import { Button } from '../components/Button';
 import { useAuth } from '../context/useAuth';
 import { useReadingList } from '../context/ReadingListContext';
-import './BookDetails.css';
+import { createBorrowRequest } from '../api/circulation';\nimport './BookDetails.css';
 
 export function BookDetails() {
   const { id } = useParams();
@@ -15,7 +15,7 @@ export function BookDetails() {
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState('');
   const [readingListMessage, setReadingListMessage] = useState('');
-  const [savingToList, setSavingToList] = useState(false);
+  const [savingToList, setSavingToList] = useState(false);\n  const [borrowMessage, setBorrowMessage] = useState('');\n  const [requestingBorrow, setRequestingBorrow] = useState(false);
   const { user } = useAuth();
   const { addBook, isInList } = useReadingList();
 
@@ -104,6 +104,19 @@ export function BookDetails() {
     }
   };
 
+  const handleBorrowRequest = async () => {
+    setRequestingBorrow(true);
+    setBorrowMessage('');
+    try {
+      await createBorrowRequest({ bookId: book.id, bookTitle: book.title, bookAuthor: book.author });
+      setBorrowMessage('Borrow request submitted. A librarian will review it.');
+    } catch (err) {
+      setBorrowMessage(err.message || 'Unable to submit borrow request.');
+    } finally {
+      setRequestingBorrow(false);
+    }
+  };
+
   const availabilityText =
     book.available === null || book.available === undefined
       ? 'Unknown'
@@ -164,6 +177,14 @@ export function BookDetails() {
               <Button to="/login" variant="primary" size="md">Sign in to save this book</Button>
             )}
             {readingListMessage && <span role="status">{readingListMessage}</span>}
+            {user ? (
+              <Button type="button" variant="secondary" size="md" disabled={requestingBorrow || book.available === 0} onClick={handleBorrowRequest}>
+                {requestingBorrow ? 'Submitting…' : 'Request to borrow'}
+              </Button>
+            ) : (
+              <Button to="/login" variant="secondary" size="md">Sign in to request borrowing</Button>
+            )}
+            {borrowMessage && <span role="status">{borrowMessage}</span>}
           </div>
 
           <div className="detail-divider" />

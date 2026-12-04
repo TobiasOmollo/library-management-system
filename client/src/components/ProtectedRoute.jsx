@@ -3,7 +3,7 @@ import { useAuth } from '../context/useAuth';
 
 /**
  * Route wrapper that requires authentication.
- * Optional requiredRole ('LIBRARIAN' or 'MEMBER').
+ * Optional requiredRole ('LIBRARIAN' or 'PATRON').
  */
 export function ProtectedRoute({ children, requiredRole }) {
   const { user, loading } = useAuth();

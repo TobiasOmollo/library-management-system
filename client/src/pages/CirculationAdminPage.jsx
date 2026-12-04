@@ -62,7 +62,7 @@ export function CirculationAdminPage() {
           {requests.length === 0 ? <p>No borrow requests found.</p> : requests.map((r) => (
             <article className="circulation-row" key={r.id}>
               <div>
-                <strong>{r.bookTitle}</strong><small>{r.bookAuthor} · {r.user?.name || r.user?.email || `Member ${r.userId}`}</small>
+                <strong>{r.bookTitle}</strong><small>{r.bookAuthor} · {r.user?.name || r.user?.email || `Patron ${r.userId}`}</small>
                 <small>Requested {new Date(r.requestDate).toLocaleDateString()} · Status: {r.status} · Fine: {r.fineAmount}</small>
               </div>
               <div className="circulation-actions">
@@ -82,7 +82,7 @@ export function CirculationAdminPage() {
             <article className="circulation-row" key={b.id}>
               <div>
                 <strong>{b.space?.name || `Space #${b.spaceId}`}</strong>
-                <small>{b.user?.name || b.user?.email || `Member ${b.userId}`}</small>
+                <small>{b.user?.name || b.user?.email || `Patron ${b.userId}`}</small>
                 <small>{new Date(b.date).toLocaleDateString()} · {b.startTime}–{b.endTime} · {b.status}</small>
                 {b.purpose && <small>{b.purpose}</small>}
               </div>

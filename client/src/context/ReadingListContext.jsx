@@ -16,7 +16,7 @@ import {
 
 const ReadingListContext = createContext(null);
 
-// Guest lists live in the browser. Once a member signs in, the API/database
+// Guest lists live in the browser. Once a PATRON signs in, the API/database
 // becomes the source of truth and the guest list is merged into that account.
 const GUEST_READING_LIST_KEY = 'mmu_library_guest_reading_list';
 

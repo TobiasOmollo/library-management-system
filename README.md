@@ -1,4 +1,4 @@
-# Folio — Library Management System
+# MMU — Library Management System
 
 A full-stack modern library and book catalogue application featuring a **NestJS** REST API with **Prisma ORM** & **PostgreSQL** on the backend, and a high-performance **React 19** + **Vite** single-page application on the frontend.
 
